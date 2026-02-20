@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Copon</title>
+    <script type="module" src="/main.js" defer></script>
+  </head>
+
+  <body>
+    <div id="app">
+      <div class="search-bar">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M10.0667 8.93333L13 11.8667L11.8667 13L8.93333 10.0667C8 10.7778 6.87778 11.1667 5.58333 11.1667C2.5 11.1667 0 8.66667 0 5.58333C0 2.5 2.5 0 5.58333 0C8.66667 0 11.1667 2.5 11.1667 5.58333C11.1667 6.87778 10.7778 8 10.0667 8.93333ZM5.58333 9.5C7.75 9.5 9.5 7.75 9.5 5.58333C9.5 3.41667 7.75 1.66667 5.58333 1.66667C3.41667 1.66667 1.66667 3.41667 1.66667 5.58333C1.66667 7.75 3.41667 9.5 5.58333 9.5Z" fill="currentColor"/>
+        </svg>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="検索..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+      <div id="history-list" class="history-list"></div>
+      <div id="empty-state" class="empty-state" style="display: none;">
+        <p>クリップボード履歴がありません</p>
+      </div>
+    </div>
+  </body>
+</html>
