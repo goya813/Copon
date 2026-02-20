@@ -196,6 +196,7 @@ historyList.addEventListener("click", (e) => {
 
 // Keyboard navigation
 document.addEventListener("keydown", (e) => {
+  if (e.isComposing || e.keyCode === 229) return;
   switch (e.key) {
     case "ArrowDown":
       e.preventDefault();
@@ -205,6 +206,34 @@ document.addEventListener("keydown", (e) => {
     case "ArrowUp":
       e.preventDefault();
       updateSelection(selectedIndex - 1);
+      break;
+
+    case "n":
+      if (e.ctrlKey) {
+        e.preventDefault();
+        updateSelection(selectedIndex + 1);
+      }
+      break;
+
+    case "p":
+      if (e.ctrlKey) {
+        e.preventDefault();
+        updateSelection(selectedIndex - 1);
+      }
+      break;
+
+    case "a":
+      if (e.ctrlKey && !isSearchFocused()) {
+        e.preventDefault();
+        updateSelection(0);
+      }
+      break;
+
+    case "e":
+      if (e.ctrlKey && !isSearchFocused()) {
+        e.preventDefault();
+        updateSelection(historyItems.length - 1);
+      }
       break;
 
     case "Enter":
@@ -251,6 +280,7 @@ function isSearchFocused() {
 
 // Prevent arrow keys from moving cursor in search while navigating list
 searchInput.addEventListener("keydown", (e) => {
+  if (e.isComposing || e.keyCode === 229) return;
   if (e.key === "ArrowDown" || e.key === "ArrowUp") {
     e.preventDefault();
     if (e.key === "ArrowDown") {
